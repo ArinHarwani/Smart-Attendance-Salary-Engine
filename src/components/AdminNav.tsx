@@ -79,18 +79,14 @@ export default function AdminNav() {
         </div>
       </aside>
 
-      {/* Mobile Bottom Navigation — show only key items */}
+      {/* Mobile Bottom Navigation — Scrollable to show all items */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 backdrop-blur-xl bg-slate-900/90 border-t border-white/5 md:hidden">
-        <div className="flex items-center justify-around py-2 px-2">
-          {navItems
-            .filter((item) =>
-              ["/admin", "/admin/staff", "/admin/reports", "/admin/activity", "/admin/override"].includes(item.href)
-            )
-            .map((item) => (
+        <div className="flex items-center overflow-x-auto hide-scrollbar py-2 px-3 gap-2 snap-x">
+          {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center py-1.5 px-3 rounded-xl transition-all ${
+              className={`flex-shrink-0 flex flex-col items-center py-1.5 px-3 rounded-xl transition-all snap-start min-w-[72px] ${
                 isActive(item.href)
                   ? "text-blue-400 bg-blue-500/10"
                   : "text-slate-500 hover:text-slate-300"
@@ -100,6 +96,17 @@ export default function AdminNav() {
               <span className="text-[10px] mt-1 font-medium">{item.label}</span>
             </Link>
           ))}
+          
+          <div className="w-[1px] h-8 bg-white/10 flex-shrink-0 mx-1" />
+
+          {/* Kiosk link appended to the horizontal mobile bar */}
+          <Link
+            href="/kiosk"
+            className="flex-shrink-0 flex flex-col items-center py-1.5 px-3 rounded-xl transition-all snap-start min-w-[72px] text-purple-400 bg-purple-500/10 border border-purple-500/20"
+          >
+            <ShieldCheck className="w-5 h-5" />
+            <span className="text-[10px] mt-1 font-medium">Kiosk</span>
+          </Link>
         </div>
       </nav>
     </>
